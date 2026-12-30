@@ -6,14 +6,14 @@ A calm, responsive personal expense tracker built with **HTML5, CSS3, Vanilla Ja
 
 ## Live Demo
 
-- **Live Site:** [Insert Live Demo Link Here]
+- **Live Site:** https://laya-dev01.github.io/finora-expense-tracker/
 - **GitHub Repository:** https://github.com/laya-dev01/finora-expense-tracker.git
 
 ---
 
 ## Dashboard Preview
 
-![Finora Dashboard Preview](assets/preview.png)
+![Finora Dashboard Preview](assets/preview.PNG)
 
 ---
 
