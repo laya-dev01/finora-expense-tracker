@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Finora — a calm, clear way to manage your money.">
+  <meta name="theme-color" content="#071b18">
+  <title>Finora — Make Every Rupee Count</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Finora home">
+        <span class="brand-mark">f<span>.</span></span>
+        <span class="brand-name">finora<span>.</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview" data-section="overview"><span class="nav-icon">◫</span> Overview</a>
+        <a class="nav-link" href="#transactions" data-section="transactions"><span class="nav-icon">↕</span> Transactions</a>
+        <a class="nav-link" href="#budgets" data-section="budgets"><span class="nav-icon">◷</span> Budgets</a>
+        <a class="nav-link" href="#insights" data-section="insights"><span class="nav-icon">⌁</span> Insights</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-spark">✳</span>
+          <p class="tip-title">Small steps add up.</p>
+          <p class="tip-copy">A little awareness today can make a big difference tomorrow.</p>
+        </div>
+        <button class="nav-link settings-link" id="settingsBtn"><span class="nav-icon">⚙</span> Preferences</button>
+        <div class="profile">
+          <div class="avatar">Y</div>
+          <div><strong>Your wallet</strong><small>Personal account</small></div>
+          <span class="profile-dots">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menuBtn" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="topbar-actions">
+          <button class="icon-button theme-toggle" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">☼</button>
+          <button class="top-add" id="topAddBtn"><span>＋</span> Add transaction</button>
+        </div>
+      </header>
+
+      <section class="page-section active-section" id="overview">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow" id="todayLabel">YOUR FINANCIAL SNAPSHOT</p>
+            <h1>Good to see you<span class="heading-period">.</span></h1>
+            <p class="subheading">Here's what's happening with your money.</p>
+          </div>
+          <label class="month-picker-wrap"><span>Viewing</span><input type="month" id="monthPicker" aria-label="Choose month"></label>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+          <div class="hero-content">
+            <div class="hero-topline"><span class="hero-label">TOTAL BALANCE</span><span class="live-dot"></span><span class="hero-live">YOUR OVERVIEW</span></div>
+            <div class="balance-line"><h2 id="totalBalance">₹0.00</h2><span class="balance-note" id="balanceChange">This month</span></div>
+            <p class="hero-caption">Your money, in one clear picture.</p>
+            <div class="hero-bottom">
+              <div><span class="hero-mini-label">TOTAL INCOME</span><strong id="heroIncome">₹0</strong></div>
+              <div class="hero-divider"></div>
+              <div><span class="hero-mini-label">TOTAL EXPENSES</span><strong id="heroExpense">₹0</strong></div>
+              <button class="hero-action" id="heroAddBtn">＋ Add transaction</button>
+            </div>
+          </div>
+          <div class="hero-decoration">₹</div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon income-icon">↗</span><span class="metric-trend positive" id="incomeTrend">THIS MONTH</span></div>
+            <p class="metric-label">Income</p><strong class="metric-value" id="incomeValue">₹0</strong><p class="metric-foot">Money coming in</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon expense-icon">↘</span><span class="metric-trend" id="expenseTrend">THIS MONTH</span></div>
+            <p class="metric-label">Expenses</p><strong class="metric-value" id="expenseValue">₹0</strong><p class="metric-foot">Money going out</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon savings-icon">◈</span><span class="metric-trend positive" id="savingsTrend">SAVINGS RATE</span></div>
+            <p class="metric-label">Net savings</p><strong class="metric-value" id="savingsValue">₹0</strong><p class="metric-foot" id="savingsFoot">Income minus expenses</p>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel spending-panel">
+            <div class="panel-heading"><div><p class="eyebrow">WHERE IT GOES</p><h3>Spending breakdown</h3></div><button class="text-button" data-goto="insights">View insights ↗</button></div>
+            <div class="chart-wrap doughnut-wrap"><canvas id="categoryChart" aria-label="Spending by category chart"></canvas><div class="chart-center"><strong id="chartTotal">₹0</strong><span>spent this month</span></div></div>
+            <div class="legend-list" id="categoryLegend"><p class="empty-inline">Add expenses to see your breakdown.</p></div>
+          </article>
+          <article class="panel budget-panel">
+            <div class="panel-heading"><div><p class="eyebrow">STAY ON TRACK</p><h3>Budget overview</h3></div><button class="text-button" data-goto="budgets">Manage ↗</button></div>
+            <div class="budget-summary"><strong id="budgetUsed">₹0</strong><span id="budgetTotal">of ₹0 budgeted</span></div>
+            <div class="overall-progress"><span id="overallProgress"></span></div>
+            <div class="budget-list compact" id="overviewBudgets"><p class="empty-inline">Set a budget to start tracking.</p></div>
+          </article>
+        </div>
+
+        <article class="panel transactions-panel">
+          <div class="panel-heading"><div><p class="eyebrow">THE LATEST</p><h3>Recent transactions</h3></div><button class="text-button" data-goto="transactions">See all transactions ↗</button></div>
+          <div class="table-wrap"><table><thead><tr><th>TRANSACTION</th><th>CATEGORY</th><th>DATE</th><th>AMOUNT</th></tr></thead><tbody id="recentTable"></tbody></table></div>
+          <div class="empty-state" id="recentEmpty"><span>✧</span><strong>Your story starts here.</strong><p>Add your first transaction to see it appear here.</p><button class="outline-button" id="emptyAddBtn">＋ Add transaction</button></div>
+        </article>
+      </section>
+
+      <section class="page-section" id="transactions">
+        <div class="page-heading"><div><p class="eyebrow">YOUR MONEY, ORGANIZED</p><h1>Transactions<span class="heading-period">.</span></h1><p class="subheading">Every inflow and outflow, all in one place.</p></div><button class="primary-button" id="transactionAddBtn">＋ Add transaction</button></div>
+        <article class="panel">
+          <div class="filter-row">
+            <div class="search-box"><span>⌕</span><input type="search" id="searchInput" placeholder="Search transactions..." aria-label="Search transactions"></div>
+            <input type="date" id="dateFilter" aria-label="Filter transactions by date" title="Filter by date">
+            <button type="button" class="outline-button" id="clearDateBtn" title="Clear date filter">Clear date</button>
+            <select id="typeFilter" aria-label="Filter by type"><option value="all">All types</option><option value="expense">Expenses</option><option value="income">Income</option></select>
+            <select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option></select>
+            <select id="sortSelect" aria-label="Sort transactions">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="amount-desc">Amount: high to low</option>
+              <option value="amount-asc">Amount: low to high</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+            <button class="outline-button export-btn" id="exportCsvBtn">↓ Export CSV</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>TRANSACTION</th><th>CATEGORY</th><th>DATE</th><th>TYPE</th><th>AMOUNT</th><th></th></tr></thead><tbody id="allTransactionsTable"></tbody></table></div>
+          <div class="empty-state" id="transactionEmpty"><span>⌁</span><strong>No transactions found.</strong><p>Try changing your filters or add a new transaction.</p></div>
+        </article>
+      </section>
+
+      <section class="page-section" id="budgets">
+        <div class="page-heading"><div><p class="eyebrow">PLAN WITH PURPOSE</p><h1>Your budgets<span class="heading-period">.</span></h1><p class="subheading">Give every rupee a direction.</p></div><button class="primary-button" id="addBudgetBtn">＋ Set a budget</button></div>
+        <div class="budget-intro panel"><div><p class="eyebrow">MONTHLY BUDGET</p><h2 id="budgetPageTotal">₹0 <span>planned</span></h2><p id="budgetPageCaption">Set category limits and keep your goals in sight.</p></div><div class="budget-ring" id="budgetRing"><div><strong id="budgetPagePercent">0%</strong><span>used</span></div></div></div>
+        <div class="budget-cards" id="budgetCards"></div>
+      </section>
+
+      <section class="page-section" id="insights">
+        <div class="page-heading"><div><p class="eyebrow">A LITTLE MORE CLARITY</p><h1>Money insights<span class="heading-period">.</span></h1><p class="subheading">Notice patterns. Make more intentional choices.</p></div></div>
+        <div class="insight-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">CASH FLOW</p><h3>Income vs expenses</h3></div><span class="chart-key"><i class="key-income"></i> Income <i class="key-expense"></i> Expenses</span></div><div class="chart-wrap bar-chart-wrap"><canvas id="cashflowChart" aria-label="Monthly income and expenses chart"></canvas></div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">PERSONALIZED SUMMARY</p><h3>Your spending notes</h3></div><span class="insight-spark">✳</span></div><div class="insight-notes" id="insightNotes"><p class="empty-inline">Your insights will appear as you add transactions.</p></div></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">A CLOSER LOOK</p><h3>Category details</h3></div></div><div id="insightCategories" class="insight-category-list"></div></article>
+      </section>
+
+      <footer class="app-footer"><span>finora<span class="footer-dot">.</span></span><span>Make every rupee count.</span><span>Designed for a clearer tomorrow.</span></footer>
+    </main>
+  </div>
+
+  <!-- Transaction dialog -->
+  <dialog class="modal" id="transactionModal">
+    <form id="transactionForm" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">YOUR MONEY, YOUR WAY</p><h2 id="modalTitle">Add transaction</h2></div><button type="button" class="close-button" data-close="transactionModal" aria-label="Close">×</button></div>
+      <input type="hidden" id="transactionId">
+      <div class="type-switch"><button type="button" class="type-option selected" data-type="expense">Expense</button><button type="button" class="type-option" data-type="income">Income</button></div>
+      <label class="field-label" for="transactionTitle">What was it for?</label><input class="field-input" id="transactionTitle" maxlength="60" placeholder="e.g. Groceries, Salary" required>
+      <div class="form-two"><div><label class="field-label" for="transactionAmount">Amount (₹)</label><input class="field-input" id="transactionAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div><div><label class="field-label" for="transactionDate">Date</label><input class="field-input" id="transactionDate" type="date" required></div></div>
+      <label class="field-label" for="transactionCategory">Category</label><select class="field-input" id="transactionCategory" required></select>
+      <label class="field-label" for="transactionNote">Note <span class="optional">(optional)</span></label><textarea class="field-input note-input" id="transactionNote" rows="2" maxlength="160" placeholder="Add a little detail..."></textarea>
+      <div class="modal-actions"><button type="button" class="outline-button" data-close="transactionModal">Cancel</button><button type="submit" class="primary-button">Save transaction</button></div>
+    </form>
+  </dialog>
+
+  <!-- Budget dialog -->
+  <dialog class="modal" id="budgetModal">
+    <form id="budgetForm" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">SPEND WITH INTENTION</p><h2>Set a budget</h2></div><button type="button" class="close-button" data-close="budgetModal" aria-label="Close">×</button></div>
+      <label class="field-label" for="budgetCategory">Category</label><select class="field-input" id="budgetCategory" required></select>
+      <label class="field-label" for="budgetAmount">Monthly limit (₹)</label><input class="field-input" id="budgetAmount" type="number" min="1" step="0.01" placeholder="e.g. 5000" required>
+      <div class="modal-actions"><button type="button" class="outline-button" data-close="budgetModal">Cancel</button><button type="submit" class="primary-button">Save budget</button></div>
+    </form>
+  </dialog>
+
+  <!-- Preferences dialog -->
+  <dialog class="modal small-modal" id="settingsModal">
+    <form method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Preferences</h2></div><button type="button" class="close-button" data-close="settingsModal">×</button></div>
+      <label class="field-label" for="currencySelect">Display currency</label><select class="field-input" id="currencySelect"><option value="INR">Indian Rupee (₹)</option><option value="USD">US Dollar ($)</option><option value="EUR">Euro (€)</option><option value="GBP">British Pound (£)</option></select>
+      <div class="settings-actions"><button type="button" class="outline-button" id="backupBtn">↓ Download backup</button><label class="outline-button file-label">↑ Import backup<input type="file" id="importFile" accept=".json,application/json" hidden></label></div>
+      <p class="settings-note">Your data is stored in this browser using LocalStorage. Import a backup to restore it on another device.</p>
+      <button type="button" class="danger-text" id="clearDataBtn">Clear all app data</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+</body>
+</html>
